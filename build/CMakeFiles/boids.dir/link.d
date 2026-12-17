@@ -44,7 +44,6 @@ boids: \
   /usr/lib/x86_64-linux-gnu/libgbm.so.1 \
   /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1 \
   /usr/lib/x86_64-linux-gnu/libwayland-client.so.0 \
-  /usr/lib/x86_64-linux-gnu/libm.so.6 \
   /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0 \
   /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0 \
   /usr/lib/x86_64-linux-gnu/libdecor-0.so.0 \
@@ -161,8 +160,6 @@ CMakeFiles/boids.dir/src/main.cpp.o:
 /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1:
 
 /usr/lib/x86_64-linux-gnu/libwayland-client.so.0:
-
-/usr/lib/x86_64-linux-gnu/libm.so.6:
 
 /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0:
 

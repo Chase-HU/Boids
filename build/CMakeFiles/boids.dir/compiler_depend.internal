@@ -3,6 +3,7 @@
 
 CMakeFiles/boids.dir/src/main.cpp.o
  /home/hch/文档/h_projects/FromScrach/Boids/src/main.cpp
+ /home/hch/文档/h_projects/FromScrach/Boids/src/vec2.hpp
  /usr/include/SDL2/SDL.h
  /usr/include/SDL2/SDL_assert.h
  /usr/include/SDL2/SDL_atomic.h
