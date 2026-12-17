@@ -1,0 +1,3 @@
+/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/boids.dir
+/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/edit_cache.dir
+/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/rebuild_cache.dir
