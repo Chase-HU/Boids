@@ -8,3 +8,7 @@ find_package(SDL2 REQUIRED)
 
 add_executable(boids src/main.cpp)
 target_link_libraries(boids PRIVATE SDL2::SDL2)
+
+
+add_executable(center_gather src/center_gather.cpp)
+target_link_libraries(center_gather PRIVATE SDL2::SDL2)

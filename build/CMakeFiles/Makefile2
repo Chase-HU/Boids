@@ -64,10 +64,12 @@ CMAKE_BINARY_DIR = /home/hch/文档/h_projects/FromScrach/Boids/build
 
 # The main recursive "all" target.
 all: CMakeFiles/boids.dir/all
+all: CMakeFiles/center_gather.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/boids.dir/codegen
+codegen: CMakeFiles/center_gather.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -76,6 +78,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/boids.dir/clean
+clean: CMakeFiles/center_gather.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -109,6 +112,38 @@ CMakeFiles/boids.dir/codegen:
 CMakeFiles/boids.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/clean
 .PHONY : CMakeFiles/boids.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/center_gather.dir
+
+# All Build rule for target.
+CMakeFiles/center_gather.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=3,4 "Built target center_gather"
+.PHONY : CMakeFiles/center_gather.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/center_gather.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/center_gather.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles 0
+.PHONY : CMakeFiles/center_gather.dir/rule
+
+# Convenience name for target.
+center_gather: CMakeFiles/center_gather.dir/rule
+.PHONY : center_gather
+
+# codegen rule for target.
+CMakeFiles/center_gather.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=3,4 "Finished codegen for target center_gather"
+.PHONY : CMakeFiles/center_gather.dir/codegen
+
+# clean rule for target.
+CMakeFiles/center_gather.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/clean
+.PHONY : CMakeFiles/center_gather.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

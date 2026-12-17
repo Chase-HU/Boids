@@ -129,6 +129,43 @@ boids/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/build
 .PHONY : boids/fast
 
+#=============================================================================
+# Target rules for targets named center_gather
+
+# Build rule for target.
+center_gather: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 center_gather
+.PHONY : center_gather
+
+# fast build rule for target.
+center_gather/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/build
+.PHONY : center_gather/fast
+
+src/center_gather.o: src/center_gather.cpp.o
+.PHONY : src/center_gather.o
+
+# target to build an object file
+src/center_gather.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/src/center_gather.cpp.o
+.PHONY : src/center_gather.cpp.o
+
+src/center_gather.i: src/center_gather.cpp.i
+.PHONY : src/center_gather.i
+
+# target to preprocess a source file
+src/center_gather.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/src/center_gather.cpp.i
+.PHONY : src/center_gather.cpp.i
+
+src/center_gather.s: src/center_gather.cpp.s
+.PHONY : src/center_gather.s
+
+# target to generate assembly for a file
+src/center_gather.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/src/center_gather.cpp.s
+.PHONY : src/center_gather.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -162,6 +199,10 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... boids"
+	@echo "... center_gather"
+	@echo "... src/center_gather.o"
+	@echo "... src/center_gather.i"
+	@echo "... src/center_gather.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
