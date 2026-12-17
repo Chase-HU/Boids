@@ -65,11 +65,13 @@ CMAKE_BINARY_DIR = /home/hch/文档/h_projects/FromScrach/Boids/build
 # The main recursive "all" target.
 all: CMakeFiles/boids.dir/all
 all: CMakeFiles/center_gather.dir/all
+all: CMakeFiles/leader_follow.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/boids.dir/codegen
 codegen: CMakeFiles/center_gather.dir/codegen
+codegen: CMakeFiles/leader_follow.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -79,6 +81,7 @@ preinstall:
 # The main recursive "clean" target.
 clean: CMakeFiles/boids.dir/clean
 clean: CMakeFiles/center_gather.dir/clean
+clean: CMakeFiles/leader_follow.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -144,6 +147,38 @@ CMakeFiles/center_gather.dir/codegen:
 CMakeFiles/center_gather.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/clean
 .PHONY : CMakeFiles/center_gather.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/leader_follow.dir
+
+# All Build rule for target.
+CMakeFiles/leader_follow.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=5,6 "Built target leader_follow"
+.PHONY : CMakeFiles/leader_follow.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/leader_follow.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/leader_follow.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles 0
+.PHONY : CMakeFiles/leader_follow.dir/rule
+
+# Convenience name for target.
+leader_follow: CMakeFiles/leader_follow.dir/rule
+.PHONY : leader_follow
+
+# codegen rule for target.
+CMakeFiles/leader_follow.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=5,6 "Finished codegen for target leader_follow"
+.PHONY : CMakeFiles/leader_follow.dir/codegen
+
+# clean rule for target.
+CMakeFiles/leader_follow.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/clean
+.PHONY : CMakeFiles/leader_follow.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

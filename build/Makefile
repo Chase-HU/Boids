@@ -142,6 +142,19 @@ center_gather/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/build
 .PHONY : center_gather/fast
 
+#=============================================================================
+# Target rules for targets named leader_follow
+
+# Build rule for target.
+leader_follow: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 leader_follow
+.PHONY : leader_follow
+
+# fast build rule for target.
+leader_follow/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/build
+.PHONY : leader_follow/fast
+
 src/center_gather.o: src/center_gather.cpp.o
 .PHONY : src/center_gather.o
 
@@ -165,6 +178,30 @@ src/center_gather.s: src/center_gather.cpp.s
 src/center_gather.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/center_gather.dir/build.make CMakeFiles/center_gather.dir/src/center_gather.cpp.s
 .PHONY : src/center_gather.cpp.s
+
+src/leader_follow.o: src/leader_follow.cpp.o
+.PHONY : src/leader_follow.o
+
+# target to build an object file
+src/leader_follow.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/src/leader_follow.cpp.o
+.PHONY : src/leader_follow.cpp.o
+
+src/leader_follow.i: src/leader_follow.cpp.i
+.PHONY : src/leader_follow.i
+
+# target to preprocess a source file
+src/leader_follow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/src/leader_follow.cpp.i
+.PHONY : src/leader_follow.cpp.i
+
+src/leader_follow.s: src/leader_follow.cpp.s
+.PHONY : src/leader_follow.s
+
+# target to generate assembly for a file
+src/leader_follow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/src/leader_follow.cpp.s
+.PHONY : src/leader_follow.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -200,9 +237,13 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... boids"
 	@echo "... center_gather"
+	@echo "... leader_follow"
 	@echo "... src/center_gather.o"
 	@echo "... src/center_gather.i"
 	@echo "... src/center_gather.s"
+	@echo "... src/leader_follow.o"
+	@echo "... src/leader_follow.i"
+	@echo "... src/leader_follow.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
