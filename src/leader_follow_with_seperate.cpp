@@ -25,7 +25,6 @@ struct Boid {
 // Here We are gonna abstract the seperate into a force which is acclerate   dv / dt
 // for each bird, search an aera first, And then caculate the with_weight center, accl with move againt it 
 void sperate_force(std::vector<Boid>& leader_birds, std::vector<Boid>& follower_birds, float dt, float radius) {
-    // 用两个指针 把两组鸟合成一个视角， 不copy 用 指针
     std::vector<Boid*> all_birds;
     all_birds.reserve(leader_birds.size() + follower_birds.size());
     for (Boid& b : leader_birds) all_birds.push_back(&b);

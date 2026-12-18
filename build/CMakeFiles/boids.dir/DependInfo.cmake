@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/hch/文档/h_projects/FromScrach/Boids/src/main.cpp" "CMakeFiles/boids.dir/src/main.cpp.o" "gcc" "CMakeFiles/boids.dir/src/main.cpp.o.d"
+  "/home/hch/文档/h_projects/FromScrach/Boids/src/boids_standard.cpp" "CMakeFiles/boids.dir/src/boids_standard.cpp.o" "gcc" "CMakeFiles/boids.dir/src/boids_standard.cpp.o.d"
   "" "boids" "gcc" "CMakeFiles/boids.dir/link.d"
   )
 

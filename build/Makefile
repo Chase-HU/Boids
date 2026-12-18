@@ -168,6 +168,30 @@ leader_follow_with_seperate/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/build
 .PHONY : leader_follow_with_seperate/fast
 
+src/boids_standard.o: src/boids_standard.cpp.o
+.PHONY : src/boids_standard.o
+
+# target to build an object file
+src/boids_standard.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/src/boids_standard.cpp.o
+.PHONY : src/boids_standard.cpp.o
+
+src/boids_standard.i: src/boids_standard.cpp.i
+.PHONY : src/boids_standard.i
+
+# target to preprocess a source file
+src/boids_standard.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/src/boids_standard.cpp.i
+.PHONY : src/boids_standard.cpp.i
+
+src/boids_standard.s: src/boids_standard.cpp.s
+.PHONY : src/boids_standard.s
+
+# target to generate assembly for a file
+src/boids_standard.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/src/boids_standard.cpp.s
+.PHONY : src/boids_standard.cpp.s
+
 src/center_gather.o: src/center_gather.cpp.o
 .PHONY : src/center_gather.o
 
@@ -240,30 +264,6 @@ src/leader_follow_with_seperate.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/src/leader_follow_with_seperate.cpp.s
 .PHONY : src/leader_follow_with_seperate.cpp.s
 
-src/main.o: src/main.cpp.o
-.PHONY : src/main.o
-
-# target to build an object file
-src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/src/main.cpp.o
-.PHONY : src/main.cpp.o
-
-src/main.i: src/main.cpp.i
-.PHONY : src/main.i
-
-# target to preprocess a source file
-src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/src/main.cpp.i
-.PHONY : src/main.cpp.i
-
-src/main.s: src/main.cpp.s
-.PHONY : src/main.s
-
-# target to generate assembly for a file
-src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids.dir/build.make CMakeFiles/boids.dir/src/main.cpp.s
-.PHONY : src/main.cpp.s
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -276,6 +276,9 @@ help:
 	@echo "... center_gather"
 	@echo "... leader_follow"
 	@echo "... leader_follow_with_seperate"
+	@echo "... src/boids_standard.o"
+	@echo "... src/boids_standard.i"
+	@echo "... src/boids_standard.s"
 	@echo "... src/center_gather.o"
 	@echo "... src/center_gather.i"
 	@echo "... src/center_gather.s"
@@ -285,9 +288,6 @@ help:
 	@echo "... src/leader_follow_with_seperate.o"
 	@echo "... src/leader_follow_with_seperate.i"
 	@echo "... src/leader_follow_with_seperate.s"
-	@echo "... src/main.o"
-	@echo "... src/main.i"
-	@echo "... src/main.s"
 .PHONY : help
 
 

@@ -2,7 +2,7 @@ boids: \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o \
-  CMakeFiles/boids.dir/src/main.cpp.o \
+  CMakeFiles/boids.dir/src/boids_standard.cpp.o \
   /usr/lib/x86_64-linux-gnu/libSDL2.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -53,7 +53,6 @@ boids: \
   /usr/lib/x86_64-linux-gnu/libxcb.so.1 \
   /usr/lib/x86_64-linux-gnu/libXrender.so.1 \
   /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgcc_s.so.1 \
   /usr/lib/x86_64-linux-gnu/libffi.so.8 \
   /usr/lib/x86_64-linux-gnu/libsndfile.so.1 \
   /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1 \
@@ -77,7 +76,7 @@ boids: \
 
 /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o:
 
-CMakeFiles/boids.dir/src/main.cpp.o:
+CMakeFiles/boids.dir/src/boids_standard.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libSDL2.so:
 
@@ -178,8 +177,6 @@ CMakeFiles/boids.dir/src/main.cpp.o:
 /usr/lib/x86_64-linux-gnu/libXrender.so.1:
 
 /usr/lib/x86_64-linux-gnu/libexpat.so.1:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgcc_s.so.1:
 
 /usr/lib/x86_64-linux-gnu/libffi.so.8:
 

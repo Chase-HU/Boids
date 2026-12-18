@@ -46,3 +46,12 @@
 - **心得**：待补（可随时补写，不阻塞课程）。
 
 ---
+
+## 2026-12-18 11:03 · 课 2 收尾 → 课 3 · 标准 Boids
+
+- **改动**：用户应用分离力修复并确认进入下一步；课 2 记为完成（`center_gather` / `leader_follow` / `leader_follow_with_seperate` 三个实验程序）。进入课 3：新建 `src/boids_standard.cpp`（目标 `boids_standard`）实现 Reynolds 1987 标准 Boids。
+- **课 3 内容**：单一鸟群；转向力 `steer = limit(desiredVel - vel, MAX_FORCE)`；三条规则（分离 24px 内 1/r² 加权、对齐邻居平均速度、聚合邻居平均位置）；环面最短位移 `wrapDelta`；参数 `MAX_SPEED 160 / MIN_SPEED 80 / MAX_FORCE 240 / PERCEPTION_RADIUS 70`，权重 1.5 / 1.0 / 1.0。
+- **验证**：参考代码 CMake 构建 + 无头运行通过；离线模拟 25 s 两随机种子：极化度 0.92 / 0.91、平均最近邻 16.7 / 15.8 px、全部个体有 ≥3 个邻居（稳定成群的群体飞行）。
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---

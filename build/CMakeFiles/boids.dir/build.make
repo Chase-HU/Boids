@@ -72,28 +72,28 @@ include CMakeFiles/boids.dir/flags.make
 CMakeFiles/boids.dir/codegen:
 .PHONY : CMakeFiles/boids.dir/codegen
 
-CMakeFiles/boids.dir/src/main.cpp.o: CMakeFiles/boids.dir/flags.make
-CMakeFiles/boids.dir/src/main.cpp.o: /home/hch/文档/h_projects/FromScrach/Boids/src/main.cpp
-CMakeFiles/boids.dir/src/main.cpp.o: CMakeFiles/boids.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/boids.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids.dir/src/main.cpp.o -MF CMakeFiles/boids.dir/src/main.cpp.o.d -o CMakeFiles/boids.dir/src/main.cpp.o -c /home/hch/文档/h_projects/FromScrach/Boids/src/main.cpp
+CMakeFiles/boids.dir/src/boids_standard.cpp.o: CMakeFiles/boids.dir/flags.make
+CMakeFiles/boids.dir/src/boids_standard.cpp.o: /home/hch/文档/h_projects/FromScrach/Boids/src/boids_standard.cpp
+CMakeFiles/boids.dir/src/boids_standard.cpp.o: CMakeFiles/boids.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/boids.dir/src/boids_standard.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids.dir/src/boids_standard.cpp.o -MF CMakeFiles/boids.dir/src/boids_standard.cpp.o.d -o CMakeFiles/boids.dir/src/boids_standard.cpp.o -c /home/hch/文档/h_projects/FromScrach/Boids/src/boids_standard.cpp
 
-CMakeFiles/boids.dir/src/main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/boids.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hch/文档/h_projects/FromScrach/Boids/src/main.cpp > CMakeFiles/boids.dir/src/main.cpp.i
+CMakeFiles/boids.dir/src/boids_standard.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/boids.dir/src/boids_standard.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hch/文档/h_projects/FromScrach/Boids/src/boids_standard.cpp > CMakeFiles/boids.dir/src/boids_standard.cpp.i
 
-CMakeFiles/boids.dir/src/main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/boids.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hch/文档/h_projects/FromScrach/Boids/src/main.cpp -o CMakeFiles/boids.dir/src/main.cpp.s
+CMakeFiles/boids.dir/src/boids_standard.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/boids.dir/src/boids_standard.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hch/文档/h_projects/FromScrach/Boids/src/boids_standard.cpp -o CMakeFiles/boids.dir/src/boids_standard.cpp.s
 
 # Object files for target boids
 boids_OBJECTS = \
-"CMakeFiles/boids.dir/src/main.cpp.o"
+"CMakeFiles/boids.dir/src/boids_standard.cpp.o"
 
 # External object files for target boids
 boids_EXTERNAL_OBJECTS =
 
-boids: CMakeFiles/boids.dir/src/main.cpp.o
+boids: CMakeFiles/boids.dir/src/boids_standard.cpp.o
 boids: CMakeFiles/boids.dir/build.make
 boids: CMakeFiles/boids.dir/compiler_depend.ts
 boids: /usr/lib/x86_64-linux-gnu/libSDL2.so

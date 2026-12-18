@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/boids.dir/link.d"
-  "CMakeFiles/boids.dir/src/main.cpp.o"
-  "CMakeFiles/boids.dir/src/main.cpp.o.d"
+  "CMakeFiles/boids.dir/src/boids_standard.cpp.o"
+  "CMakeFiles/boids.dir/src/boids_standard.cpp.o.d"
   "boids"
   "boids.pdb"
 )
