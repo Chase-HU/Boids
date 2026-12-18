@@ -19,7 +19,7 @@
 
 ## 当前阶段
 
-**课 3 · 标准 Boids**：新建 `src/boids_standard.cpp`（独立目标 `boids_standard`），实现 Reynolds 1987 三条规则（分离 / 对齐 / 聚合）+ 转向力 + 环面距离。参考代码已发，等用户敲完跑通并做消融观察。
+**课 4 · 交互与帧率**：用户决定不做同屏对比程序，改为在 `src/boids_standard.cpp` 上加：鼠标交互（左键吸引 / 右键排斥）、空格暂停、R 重置、FPS HUD（SDL_ttf）、去掉 `PRESENTVSYNC` 不限帧率。参考代码已发，等用户改完跑通。
 
 ## 课程状态
 
@@ -28,7 +28,7 @@
 | 0 | 热身：CMake + SDL2 窗口主循环，画一个点 | ✅ | 2026-12-17 |
 | 1 | 一个能动的东西：`Vec2`、一只 boid、三角形朝向、边界环绕、动态窗口尺寸 | ✅ | 2026-12-17 |
 | 2 | 普通算法：`center_gather` 全局质心；用户自行扩展到 `leader_follow` + 分离力 `leader_follow_with_seperate` | ✅ | 2026-12-18 |
-| 3 | 标准 Boids：分离 / 对齐 / 聚合三条规则（`boids_standard`） | 🔄 | |
-| 4 | 对比模式：按键切换 / 同屏并排，HUD 显示参数与 FPS | ⬜ | |
+| 3 | 标准 Boids：分离 / 对齐 / 聚合三条规则（`boids_standard.cpp`，用户接入为 `boids` 目标） | ✅ | 2026-12-18 |
+| 4 | 交互与帧率：鼠标吸引/排斥、暂停/重置、FPS HUD、不限帧率（`boids_standard.cpp`） | 🔄 | |
 | 5 | （可选）性能：O(N²) vs 空间网格 | ⬜ | |
 | 6 | （可选）扩展：鼠标吸引 / 捕食者 / 障碍物 | ⬜ | |

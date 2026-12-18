@@ -1,1 +1,1 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/boids.dir/link.d CMakeFiles/boids.dir/src/boids_standard.cpp.o -o boids  /usr/lib/x86_64-linux-gnu/libSDL2.so
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/boids.dir/link.d CMakeFiles/boids.dir/src/boids_standard.cpp.o -o boids  /usr/lib/x86_64-linux-gnu/libSDL2.so /usr/lib/x86_64-linux-gnu/libSDL2_ttf.so

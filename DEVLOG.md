@@ -55,3 +55,24 @@
 - **心得**：待补（可随时补写，不阻塞课程）。
 
 ---
+
+## 2026-12-18 18:04 · 课 3 收尾 → 课 4 · 同屏对比程序
+
+- **改动**：用户完成 `boids_standard.cpp` 并把 `boids` 目标源文件改为它（原单鸟 `main.cpp` 被改名存档为 `scachfold.cpp`），确认进入下一步；课 3 记为完成。课 4：新建 `src/compare.cpp`（目标 `compare`，需 `find_package(SDL2_ttf REQUIRED)` + `SDL2_ttf::SDL2_ttf`）。
+- **课 4 内容**：同窗左右并排两个独立世界（各 200 鸟、各自半宽环绕）：左普通算法（全局质心 + 随机扰动），右标准 Boids（三规则，复用 `updateBoids`）。`SDL_RenderSetClipRect` 分区裁剪 + `offsetX` 平移；HUD 用 SDL_ttf（文泉驿微米黑 `/usr/share/fonts/truetype/wqy/wqy-microhei.ttc`）显示方向一致度、平均最近邻、FPS；空格暂停、R 重置、ESC 退出；HUD 半透明底板防遮挡。
+- **验证**：参考代码 CMake 构建通过；无头渲染 900 帧截图检查：左侧一致度 0.06 / 最近邻 3.7 px（挤成一团），右侧一致度 0.98 / 最近邻 13.8 px（成群巡游）；中文 HUD 正常显示、左右裁剪正确。
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---
+
+## 2026-12-18 18:06 · 课 4 改向 · 交互 + FPS + 不限帧率
+
+- **决定**：用户否掉同屏对比程序（“这个没必要”），改为在 `src/boids_standard.cpp` 上做：加一点用户交互 + 显示帧率 + 不限制帧率。
+- **改动（参考代码）**：
+  - 交互：鼠标左键按住 = 吸引（朝鼠标转向力，权重 `W_MOUSE = 2.0`），右键按住 = 排斥；空格暂停、R 重置（抽 `initBirds` 复用）。
+  - FPS HUD：链接 `SDL2_ttf`（`find_package(SDL2_ttf REQUIRED)` + `SDL2_ttf::SDL2_ttf`），文泉驿微米黑 16px，每 0.5 s 用未夹紧的 `rawDt` 统计一次帧率；半透明底板 + 操作提示。
+  - 不限帧率：渲染器标志去掉 `SDL_RENDERER_PRESENTVSYNC`；物理 `dt` 仍夹到 0.05 s。
+- **验证**：参考代码 CMake 构建 + 无头运行通过；无头渲染 600 帧截图确认 HUD 文案与底板布局正常。
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---

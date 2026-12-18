@@ -1,4 +1,5 @@
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include <cmath>
 #include <cstdio>
 #include <random>
@@ -19,6 +20,9 @@ constexpr float SEPARATION_RADIUS = 24.0f; // 小于这个距离才触发分离
 constexpr float W_SEPARATION = 1.5f;
 constexpr float W_ALIGNMENT = 1.0f;
 constexpr float W_COHESION = 1.0f;
+constexpr float W_MOUSE = 2.0f;
+
+const char* FONT_PATH = "/usr/share/fonts/truetype/ubuntu/UbuntuMono-R.ttf";
 
 struct Boid {
     Vec2 pos;
@@ -47,7 +51,7 @@ Vec2 steerTowards(Vec2 desiredVel, Vec2 vel) {
 }
 
 // 标准 Boids（Reynolds 1987）：三条规则都只看感知半径内的局部邻居
-void updateBoids(std::vector<Boid>& birds, float dt, float W, float H) {
+void updateBoids(std::vector<Boid>& birds, float dt, float W, float H, Vec2 mousePos, bool mouseAttract, bool mouseRepel) {
     for (size_t i = 0; i < birds.size(); ++i) {
         Boid& b = birds[i];
 
@@ -98,7 +102,15 @@ void updateBoids(std::vector<Boid>& birds, float dt, float W, float H) {
                 accel += steerTowards(avgOffset.normalized() * MAX_SPEED, b.vel) * W_COHESION;
             }
         }
-
+        // MOUSE INTERACTION 
+        if (mouseAttract || mouseRepel) {
+            Vec2 toMouse = wrapDelta(b.pos, mousePos, W, H);
+            if (toMouse.lengthSq() > 1.0f) {
+                float sign = mouseAttract ? 1.0f : -1.0f;
+                Vec2 desired = toMouse.normalized() * (MAX_SPEED * sign);
+                accel += steerTowards(desired, b.vel) * W_MOUSE;
+            }
+        }
         b.vel += accel * dt;
 
         // 限速：不能太快，也不能太慢
@@ -132,6 +144,32 @@ void drawBoid(SDL_Renderer* renderer, const Boid& b, SDL_Color color) {
     SDL_RenderGeometry(renderer, nullptr, verts, 3, nullptr, 0);
 }
 
+void initBirds(std::vector<Boid>& birds, float W, float H, std::mt19937& rng) {
+    std::uniform_real_distribution<float> randX(0.0f, W);
+    std::uniform_real_distribution<float> randY(0.0f, H);
+    std::uniform_real_distribution<float> randAngle(0.0f, 6.2831853f);
+    std::uniform_real_distribution<float> randSpeed(80.0f, 160.0f);
+
+    birds.resize(NUM_BOIDS);
+    for (Boid& b : birds) {
+        b.pos = {randX(rng), randY(rng)};
+        float a = randAngle(rng);
+        b.vel = {std::cos(a) * randSpeed(rng), std::sin(a) * randSpeed(rng)};
+
+    }
+}
+
+void drawText(SDL_Renderer* renderer, TTF_Font* font, const char* text, float x, float y, SDL_Color color) {
+    SDL_Surface* surf = TTF_RenderUTF8_Blended(font, text, color);
+    if (!surf) return;
+    SDL_Texture* tex = SDL_CreateTextureFromSurface(renderer, surf);
+    SDL_Rect dst{static_cast<int>(x), static_cast<int>(y), surf->w, surf->h};
+    SDL_FreeSurface(surf);
+    if (!tex) return;
+    SDL_RenderCopy(renderer, tex, nullptr, &dst);
+    SDL_DestroyTexture(tex);
+}
+
 int main(int argc, char** argv) {
     (void)argc; (void)argv;
 
@@ -139,6 +177,13 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "SDL_Init 失败: %s\n", SDL_GetError());
         return 1;
     }
+    
+    if (TTF_Init() != 0) {
+        std::fprintf(stderr, "TTF_Init 失败: %s\n", SDL_GetError());
+        SDL_Quit();
+        return 1;
+    }
+
 
     SDL_Window* window = SDL_CreateWindow(
         "Boids Standard",
@@ -159,60 +204,129 @@ int main(int argc, char** argv) {
     if (!renderer) {
         std::fprintf(stderr, "CreateRenderer 失败: %s\n", SDL_GetError());
         SDL_DestroyWindow(window);
+        TTF_Quit();
+        SDL_Quit();
+        return 1;
+    }
+
+    TTF_Font* font = TTF_OpenFont(FONT_PATH, 26);
+    if (!font) {
+        std::fprintf(stderr, "TTF_OpenFont 失败: %s\n",TTF_GetError());
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        TTF_Quit();
         SDL_Quit();
         return 1;
     }
 
     std::mt19937 rng(20261217);
-    std::uniform_real_distribution<float> randX(0.0f, INITIAL_WINDOW_W);
-    std::uniform_real_distribution<float> randY(0.0f, INITIAL_WINDOW_H);
-    std::uniform_real_distribution<float> randAngle(0.0f, 6.2831853f);
-    std::uniform_real_distribution<float> randSpeed(80.0f, 160.0f);
-
-    std::vector<Boid> birds(NUM_BOIDS);
-    for (Boid& b : birds) {
-        b.pos = {randX(rng), randY(rng)};
-        float a = randAngle(rng);
-        b.vel = {std::cos(a) * randSpeed(rng), std::sin(a) * randSpeed(rng)};
-    }
+   
+    std::vector<Boid> birds;
+    initBirds(birds, INITIAL_WINDOW_W, INITIAL_WINDOW_H, rng);
+   
 
     Uint64 prevCounter = SDL_GetPerformanceCounter();
     const double counterFreq = static_cast<double>(SDL_GetPerformanceFrequency());
 
+    bool paused = false;
+    float fps = 0.0f;
+    double fpsTimer = 0.0;
+    int fpsFrames = 0;
+
+   
+
+
     bool running = true;
     while (running) {
         SDL_Event event;
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) running = false;
-            if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE)
-                running = false;
-        }
-
-        Uint64 now = SDL_GetPerformanceCounter();
-        float dt = static_cast<float>((now - prevCounter) / counterFreq);
-        prevCounter = now;
-        if (dt > 0.05f) dt = 0.05f;
-
         int winW = 0, winH = 0;
         SDL_GetRendererOutputSize(renderer, &winW, &winH);
         const float W = static_cast<float>(winW);
         const float H = static_cast<float>(winH);
 
-        if (W > 0.0f && H > 0.0f) {
-            updateBoids(birds, dt, W, H);
+        while (SDL_PollEvent(&event)) {
+            if (event.type == SDL_QUIT) running = false;
+            // 键盘按下
+            if (event.type == SDL_KEYDOWN) {
+                SDL_Keycode key = event.key.keysym.sym;
+                if (key == SDLK_ESCAPE) running = false;
+                if (key == SDLK_SPACE) paused = !paused;
+                if (key == SDLK_r) {
+                    rng.seed(20261217);
+                    initBirds(birds, winW, winH, rng);
+                }
+            }
+                
         }
 
-        SDL_SetRenderDrawColor(renderer, 20, 24, 32, 255);
+        Uint64 now = SDL_GetPerformanceCounter();
+        float rawDt = static_cast<float>((now - prevCounter) / counterFreq);
+        prevCounter = now;
+        float dt = rawDt;
+        if (dt > 0.05f) dt = 0.05f;
+
+        // 每 0.5秒 统计一次帧率
+        fpsTimer += rawDt;
+        fpsFrames ++;
+        if (fpsTimer >= 0.5) {
+            fps = static_cast<float>(fpsFrames / fpsTimer);
+            fpsTimer = 0.0;
+            fpsFrames = 0;
+        }
+
+        
+
+
+        // MOSUE INTERACTION
+        int mx = 0, my = 0;
+        Uint32 buttons = SDL_GetMouseState(&mx, &my);
+        bool mouseAttract = (buttons & SDL_BUTTON_LMASK) != 0;
+        bool mouseRepel = (buttons & SDL_BUTTON_RMASK) != 0;
+        Vec2 mousePos{static_cast<float>(mx), static_cast<float>(my)};
+
+
+        if (!paused && W > 0.0f && H > 0.0f) {
+            updateBoids(birds, dt, W, H, mousePos, mouseAttract, mouseRepel);
+        }
+
+        // background
+        SDL_SetRenderDrawColor(renderer, 30, 30, 30, 255);
         SDL_RenderClear(renderer);
 
-        SDL_Color birdColor{110, 200, 255, 255};
+        // birds 
+        SDL_Color birdColor{30, 230, 60, 255};
         for (const Boid& b : birds) drawBoid(renderer, b, birdColor);
 
+        /*
+        // HUD: 半透明底板 + fps + 操作显示
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(renderer, 20, 20, 20, 180);
+        SDL_Rect hudPanel{0, 0, 470, 58};
+        SDL_RenderFillRect(renderer, &hudPanel);
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+        */
+
+        SDL_Color hudColor{235,235,235,255};
+        char buf[128];
+        if (fps > 0.0f) {
+            std::snprintf(buf, sizeof(buf), "FPS %.0f%s", fps, paused ? "[Paused]" : "");
+        } else {
+            std::snprintf(buf, sizeof(buf), "FPS --%s", paused ? "   [Paused]" : "");
+        }
+        
+        drawText(renderer, font, buf, 10.0f, 8.0f, hudColor);
+        
+        /*
+        drawText(renderer, font, "Left: ATTRACT  RIGTH: REPEAL  SPACE: PAUSE  R: RESET  ESC: EXIT",
+                 10.0f, 32.0f, hudColor);
+        */
         SDL_RenderPresent(renderer);
     }
 
+    TTF_CloseFont(font);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+    TTF_Quit();
     SDL_Quit();
     return 0;
 }
