@@ -16,3 +16,7 @@ target_link_libraries(center_gather PRIVATE SDL2::SDL2)
 add_executable(leader_follow src/leader_follow.cpp)
 target_link_libraries(leader_follow PRIVATE SDL2::SDL2)
 
+add_executable(leader_follow_with_seperate src/leader_follow_with_seperate.cpp)
+target_link_libraries(leader_follow_with_seperate PRIVATE SDL2::SDL2)
+
+

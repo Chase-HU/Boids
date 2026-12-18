@@ -155,6 +155,19 @@ leader_follow/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/build
 .PHONY : leader_follow/fast
 
+#=============================================================================
+# Target rules for targets named leader_follow_with_seperate
+
+# Build rule for target.
+leader_follow_with_seperate: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 leader_follow_with_seperate
+.PHONY : leader_follow_with_seperate
+
+# fast build rule for target.
+leader_follow_with_seperate/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/build
+.PHONY : leader_follow_with_seperate/fast
+
 src/center_gather.o: src/center_gather.cpp.o
 .PHONY : src/center_gather.o
 
@@ -203,6 +216,30 @@ src/leader_follow.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/src/leader_follow.cpp.s
 .PHONY : src/leader_follow.cpp.s
 
+src/leader_follow_with_seperate.o: src/leader_follow_with_seperate.cpp.o
+.PHONY : src/leader_follow_with_seperate.o
+
+# target to build an object file
+src/leader_follow_with_seperate.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/src/leader_follow_with_seperate.cpp.o
+.PHONY : src/leader_follow_with_seperate.cpp.o
+
+src/leader_follow_with_seperate.i: src/leader_follow_with_seperate.cpp.i
+.PHONY : src/leader_follow_with_seperate.i
+
+# target to preprocess a source file
+src/leader_follow_with_seperate.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/src/leader_follow_with_seperate.cpp.i
+.PHONY : src/leader_follow_with_seperate.cpp.i
+
+src/leader_follow_with_seperate.s: src/leader_follow_with_seperate.cpp.s
+.PHONY : src/leader_follow_with_seperate.s
+
+# target to generate assembly for a file
+src/leader_follow_with_seperate.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/src/leader_follow_with_seperate.cpp.s
+.PHONY : src/leader_follow_with_seperate.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -238,12 +275,16 @@ help:
 	@echo "... boids"
 	@echo "... center_gather"
 	@echo "... leader_follow"
+	@echo "... leader_follow_with_seperate"
 	@echo "... src/center_gather.o"
 	@echo "... src/center_gather.i"
 	@echo "... src/center_gather.s"
 	@echo "... src/leader_follow.o"
 	@echo "... src/leader_follow.i"
 	@echo "... src/leader_follow.s"
+	@echo "... src/leader_follow_with_seperate.o"
+	@echo "... src/leader_follow_with_seperate.i"
+	@echo "... src/leader_follow_with_seperate.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

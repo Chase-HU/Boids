@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/leader_follow_with_seperate.dir/link.d CMakeFiles/leader_follow_with_seperate.dir/src/leader_follow_with_seperate.cpp.o -o leader_follow_with_seperate  /usr/lib/x86_64-linux-gnu/libSDL2.so

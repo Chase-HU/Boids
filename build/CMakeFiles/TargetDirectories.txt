@@ -1,5 +1,6 @@
 /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/boids.dir
 /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/center_gather.dir
 /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/leader_follow.dir
+/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/leader_follow_with_seperate.dir
 /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/edit_cache.dir
 /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles/rebuild_cache.dir

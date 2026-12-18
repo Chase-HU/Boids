@@ -32,3 +32,17 @@
 - **心得**：待补（可随时补写，不阻塞课程）。
 
 ---
+
+## 2026-12-18 10:28 · 课 2 · 用户扩展 leader_follow，排查分离力
+
+- **背景**：用户自行写了 `leader_follow.cpp`（10 leader + 200 follower，follower 受 leader 的 1/r² 加权吸引 + 噪声）与 `leader_follow_with_seperate.cpp`（尝试加分离力），反馈“很卡，而且也没有排斥”。
+- **根因**：
+  1. `sperate_force` 内 `all_birds` 是拷贝 —— 改的是副本，函数返回即丢弃，原鸟速度不变。
+  2. `get_around_birds` 把自己也算进邻居：距离 0 → `0 * (1/0)` = NaN；`Vec2::normalized()` 对 NaN 走 `len > 0.0f` 为假的分支返回 `{0,0}`，分离加速度恒为 0。
+  3. `sperate_force` 被放在 follower 循环里，每帧调用 200 次；每次 O(210²) 距离计算 + 每只鸟分配 `around_birds` 向量 → 约 880 万次距离/帧 + 4 万次堆分配/帧。
+  4. CMakeLists 里新目标源文件漏了 `.cpp`（CMake 4.2 自动补全仍能编过，已提示写全）。
+- **修复方案（参考代码）**：`sperate_force` 每帧只调一次（挪到 main 循环）；用 `std::vector<Boid*>` 指向原鸟不拷贝；内层直接遍历、不建 `around_birds`；跳过自己 + `d2 < 1e-6f` 防除零；新增 `ACCEL_SEPARATE` / `SEPARATE_RADIUS` 常量。
+- **验证**：参考代码 g++ 编译 + 无头运行通过；离线模拟 12 s：平均最近邻距离 6.6 → 14.2 px，<12px 重叠对 462 → 73。
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---

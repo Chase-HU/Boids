@@ -66,12 +66,14 @@ CMAKE_BINARY_DIR = /home/hch/文档/h_projects/FromScrach/Boids/build
 all: CMakeFiles/boids.dir/all
 all: CMakeFiles/center_gather.dir/all
 all: CMakeFiles/leader_follow.dir/all
+all: CMakeFiles/leader_follow_with_seperate.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/boids.dir/codegen
 codegen: CMakeFiles/center_gather.dir/codegen
 codegen: CMakeFiles/leader_follow.dir/codegen
+codegen: CMakeFiles/leader_follow_with_seperate.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -82,6 +84,7 @@ preinstall:
 clean: CMakeFiles/boids.dir/clean
 clean: CMakeFiles/center_gather.dir/clean
 clean: CMakeFiles/leader_follow.dir/clean
+clean: CMakeFiles/leader_follow_with_seperate.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -179,6 +182,38 @@ CMakeFiles/leader_follow.dir/codegen:
 CMakeFiles/leader_follow.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow.dir/build.make CMakeFiles/leader_follow.dir/clean
 .PHONY : CMakeFiles/leader_follow.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/leader_follow_with_seperate.dir
+
+# All Build rule for target.
+CMakeFiles/leader_follow_with_seperate.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=7,8 "Built target leader_follow_with_seperate"
+.PHONY : CMakeFiles/leader_follow_with_seperate.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/leader_follow_with_seperate.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/leader_follow_with_seperate.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles 0
+.PHONY : CMakeFiles/leader_follow_with_seperate.dir/rule
+
+# Convenience name for target.
+leader_follow_with_seperate: CMakeFiles/leader_follow_with_seperate.dir/rule
+.PHONY : leader_follow_with_seperate
+
+# codegen rule for target.
+CMakeFiles/leader_follow_with_seperate.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hch/文档/h_projects/FromScrach/Boids/build/CMakeFiles --progress-num=7,8 "Finished codegen for target leader_follow_with_seperate"
+.PHONY : CMakeFiles/leader_follow_with_seperate.dir/codegen
+
+# clean rule for target.
+CMakeFiles/leader_follow_with_seperate.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/leader_follow_with_seperate.dir/build.make CMakeFiles/leader_follow_with_seperate.dir/clean
+.PHONY : CMakeFiles/leader_follow_with_seperate.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
